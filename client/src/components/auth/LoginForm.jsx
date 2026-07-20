@@ -22,7 +22,8 @@ export default function LoginForm() {
       login(data.token, data.user);
       navigate('/dashboard');
     } catch (err) {
-      const msg = err.response?.data?.message || 'Login failed — please try again';
+      console.error('[Login Error]', err);
+      const msg = err.response?.data?.message || err.message || 'Login failed — please try again';
       setError(msg);
     } finally {
       setLoading(false);

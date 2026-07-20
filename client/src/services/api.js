@@ -1,7 +1,15 @@
 import axios from 'axios';
 
+// Resolve and normalize base API URL regardless of how environment variables are formatted
+let rawBaseURL = import.meta.env.VITE_API_URL || 'https://careerpulse-backend-q9wj.onrender.com/api';
+rawBaseURL = rawBaseURL.trim().replace(/\/+$/, '');
+
+if (!rawBaseURL.endsWith('/api')) {
+  rawBaseURL += '/api';
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://careerpulse-backend-q9wj.onrender.com/api',
+  baseURL: rawBaseURL,
   headers: { 'Content-Type': 'application/json' },
 });
 
