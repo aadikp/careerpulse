@@ -1,0 +1,174 @@
+/* ── Google Fonts — Inter & JetBrains Mono ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+/* ── Developer Tool Design Tokens (Zinc/Monochrome Vercel Style) ────────────── */
+:root {
+  /* High contrast monochrome primary */
+  --cp-primary:       #18181B;   /* Zinc 900 */
+  --cp-primary-hover: #27272A;   /* Zinc 800 */
+  --cp-accent:        #0284C7;   /* Muted Cobalt */
+  --cp-success:       #16A34A;   /* Green 600 */
+  --cp-warning:       #D97706;   /* Amber 600 */
+  --cp-danger:        #DC2626;   /* Red 600 */
+
+  /* Light Surfaces (Clean white & Zinc 50) */
+  --cp-bg:            #FAFAFA;   /* Zinc 50 */
+  --cp-surface:       #FFFFFF;   /* White */
+  --cp-border:        #E4E4E7;   /* Zinc 200 */
+
+  /* Light Text */
+  --cp-text:          #09090B;   /* Zinc 950 */
+  --cp-text-secondary:#71717A;   /* Zinc 500 */
+
+  /* Subtle Shadows */
+  --cp-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: var(--cp-bg);
+  color: var(--cp-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark {
+  --cp-primary:       #FAFAFA;   /* Zinc 50 */
+  --cp-primary-hover: #F4F4F5;   /* Zinc 100 */
+
+  /* Dark Surfaces (Vercel / Linear #09090b) */
+  --cp-bg:            #09090B;   /* Deep Zinc 950 */
+  --cp-surface:       #121215;   /* Zinc 900 dark panel */
+  --cp-border:        #27272A;   /* Zinc 800 */
+
+  /* Dark Text */
+  --cp-text:          #FAFAFA;   /* Zinc 50 */
+  --cp-text-secondary:#A1A1AA;   /* Zinc 400 */
+
+  --cp-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+}
+
+/* ── Base resets ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Monospace font utility for code/metrics */
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ── Shared utility classes ─────────────────────────────────────────── */
+
+/* Card — sharp border, flat background */
+.cp-card {
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 0.375rem;          /* rounded-md (sharper Vercel corners) */
+  box-shadow: var(--cp-shadow-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* High contrast primary button */
+.cp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: var(--cp-text);
+  color: var(--cp-bg);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--cp-text);
+  border-radius: 0.375rem;          /* rounded-md */
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.cp-btn-primary:hover  { opacity: 0.9; }
+.cp-btn-primary:active { transform: scale(0.98); }
+.cp-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Ghost / outline button */
+.cp-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--cp-border);
+  border-radius: 0.375rem;          /* rounded-md */
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.cp-btn-ghost:hover { border-color: var(--cp-text-secondary); }
+
+/* Form field */
+.cp-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--cp-text);
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 0.375rem;          /* rounded-md */
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.cp-input:focus {
+  border-color: var(--cp-text-secondary);
+}
+.cp-input::placeholder { color: var(--cp-text-secondary); }
+
+/* Form label */
+.cp-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--cp-text);
+  margin-bottom: 0.25rem;
+}
+
+/* Error message below a field */
+.cp-field-error {
+  font-size: 0.8125rem;
+  color: var(--cp-danger);
+  margin-top: 0.25rem;
+}
+
+/* Hide scrollbar utility for clean developer tool layout */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
