@@ -16,12 +16,21 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Dynamic CORS Shielding for HTTP & Socket.io
-const allowedOrigin = process.env.NODE_ENV === 'production'
-  ? (process.env.CLIENT_URL || process.env.FRONTEND_URL)
-  : 'http://localhost:5173';
+const corsOriginDelegate = (origin, callback) => {
+  if (!origin) return callback(null, true);
+  if (process.env.NODE_ENV !== 'production') return callback(null, true);
+
+  const configured = (process.env.CLIENT_URL || process.env.FRONTEND_URL || '').trim().replace(/\/$/, '');
+  const cleanOrigin = origin.trim().replace(/\/$/, '');
+
+  if (cleanOrigin === configured || cleanOrigin.endsWith('.vercel.app')) {
+    return callback(null, true);
+  }
+  return callback(new Error('CORS origin unauthorized'));
+};
 
 app.use(cors({
-  origin: allowedOrigin || 'http://localhost:5173',
+  origin: corsOriginDelegate,
   credentials: true,
 }));
 
@@ -32,7 +41,7 @@ const server = http.createServer(app);
 
 const io = new SocketServer(server, {
   cors: {
-    origin: allowedOrigin || 'http://localhost:5173',
+    origin: corsOriginDelegate,
     methods: ['GET', 'POST'],
     credentials: true,
   },
