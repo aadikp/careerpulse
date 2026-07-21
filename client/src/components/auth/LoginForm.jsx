@@ -24,7 +24,7 @@ export default function LoginForm() {
     } catch (err) {
       console.error('[Login Error]', err);
       const msg = err.response?.data?.message || err.message || 'Login failed — please try again';
-      setError(msg);
+      setError(`${msg} [URL: ${api.defaults.baseURL}/auth/login]`);
     } finally {
       setLoading(false);
     }
@@ -71,7 +71,7 @@ export default function LoginForm() {
         />
       </div>
 
-      {error && <p className="cp-field-error font-mono">{error}</p>}
+      {error && <p className="cp-field-error font-mono break-all">{error}</p>}
 
       <div className="space-y-2 mt-1">
         <button type="submit" className="cp-btn-primary w-full py-2.5 text-xs font-semibold" disabled={loading}>
