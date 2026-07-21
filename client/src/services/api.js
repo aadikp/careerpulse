@@ -1,19 +1,8 @@
 import axios from 'axios';
 
-let envUrl = import.meta.env.VITE_API_URL;
-
-// Force absolute Render URL if envUrl is missing or relative (e.g. '/api')
-if (!envUrl || envUrl.startsWith('/')) {
-  envUrl = 'https://careerpulse-backend-q9wj.onrender.com/api';
-}
-
-let rawBaseURL = envUrl.trim().replace(/\/+$/, '');
-if (!rawBaseURL.endsWith('/api')) {
-  rawBaseURL += '/api';
-}
-
+// Same-origin relative API endpoint proxied by Vercel rewrites (bypasses Brave Shields & cross-site CORS blocks)
 const api = axios.create({
-  baseURL: rawBaseURL,
+  baseURL: '/api',
   headers: { 'Content-Type': 'application/json' },
 });
 
