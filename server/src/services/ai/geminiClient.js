@@ -10,7 +10,7 @@ function getClient() {
 }
 
 // Forces outputDimensionality: 768 to match vector dimension compatibility across providers
-const EMBED_MODEL = 'text-embedding-004';
+const EMBED_MODEL = 'gemini-embedding-001';
 const COMPLETION_MODEL = 'gemini-1.5-flash';
 
 /**
