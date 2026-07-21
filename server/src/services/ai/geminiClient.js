@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI, TaskType } from '@google/generative-ai';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 
 let _client = null;
 function getClient() {
@@ -9,21 +9,16 @@ function getClient() {
   return _client;
 }
 
-// Forces outputDimensionality: 768 to match vector dimension compatibility across providers
 const EMBED_MODEL = 'gemini-embedding-001';
 const COMPLETION_MODEL = 'gemini-1.5-flash';
 
 /**
- * Generates a 768-dimensional embedding vector using Gemini API.
+ * Generates an embedding vector using Gemini API.
  */
 export async function geminiEmbedding(text) {
   const client = getClient();
   const model  = client.getGenerativeModel({ model: EMBED_MODEL });
-  const result = await model.embedContent({
-    content: { parts: [{ text }] },
-    taskType: TaskType.RETRIEVAL_DOCUMENT,
-    outputDimensionality: 768,
-  });
+  const result = await model.embedContent(text);
   return result.embedding.values;
 }
 

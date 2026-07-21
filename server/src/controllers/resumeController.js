@@ -25,8 +25,8 @@ export async function uploadResume(req, res) {
     try {
       chunks = await generateEmbeddings(chunkTexts);
     } catch (embedErr) {
-      console.error('[uploadResume] Embedding failed:', embedErr.message);
-      return res.status(503).json({ success: false, message: 'AI embedding service unavailable — please try again in a moment' });
+      console.error('[uploadResume] Embedding failed:', embedErr);
+      return res.status(503).json({ success: false, message: `AI embedding service unavailable: ${embedErr.message}` });
     }
 
     const resume = await Resume.findOneAndUpdate(
