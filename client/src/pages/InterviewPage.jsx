@@ -48,7 +48,7 @@ export default function InterviewPage() {
     const init = async () => {
       try {
         const res = await api.post(`/interview/${applicationId}/start`);
-        const { interviewId: id, resumed } = res.data.data;
+        const { interviewId: id } = res.data.data;
 
         if (!isMounted) return;
         setInterviewId(id);
@@ -56,6 +56,12 @@ export default function InterviewPage() {
 
         const socket = getInterviewSocket();
         socketRef.current = socket;
+
+        socket.on('connect_error', (err) => {
+          if (!isMounted) return;
+          console.error('[InterviewSocket Error]', err);
+          setError(`Real-time WebSocket connection error: ${err.message}`);
+        });
 
         socket.on('interview-started', ({ totalQuestions: total }) => {
           if (!isMounted) return;
@@ -143,15 +149,20 @@ export default function InterviewPage() {
           setIsSubmitting(false);
         });
 
-        if (!resumed) {
+        // Trigger session start emit
+        const startSession = () => {
           socket.emit('start-interview', { applicationId });
+        };
+
+        if (socket.connected) {
+          startSession();
         } else {
-          socket.emit('start-interview', { applicationId });
+          socket.once('connect', startSession);
         }
 
       } catch (err) {
         if (!isMounted) return;
-        setError(err.response?.data?.message || err.message || 'Failed to start interview');
+        setError(err.response?.data?.message || err.message || 'Failed to start interview session');
         setLoading(false);
       }
     };

@@ -5,6 +5,10 @@
       "destination": "https://careerpulse-backend-q9wj.onrender.com/api/:path*"
     },
     {
+      "source": "/socket.io/:path*",
+      "destination": "https://careerpulse-backend-q9wj.onrender.com/socket.io/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
