@@ -37,6 +37,7 @@ export async function groqCompletion({ systemPrompt, userPrompt, stream = false,
     model: COMPLETION_MODEL,
     messages,
     stream,
+    max_tokens: 900,
   };
   
   if (jsonMode) {
