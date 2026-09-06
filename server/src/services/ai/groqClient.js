@@ -10,7 +10,7 @@ function getClient() {
 }
 
 const EMBED_MODEL = 'nomic-embed-text';
-const COMPLETION_MODEL = 'qwen/qwen3.6-27b';
+const COMPLETION_MODEL = 'groq/compound-mini';
 
 /**
  * Generates 768-dim vector embedding via Groq API.

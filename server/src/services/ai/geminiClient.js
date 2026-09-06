@@ -10,7 +10,7 @@ function getClient() {
 }
 
 const EMBED_MODEL = 'gemini-embedding-001';
-const COMPLETION_MODEL = 'gemini-3.6-flash';
+const COMPLETION_MODEL = 'gemini-3.5-flash';
 
 /**
  * Generates an embedding vector using Gemini API.
@@ -23,7 +23,7 @@ export async function geminiEmbedding(text) {
 }
 
 /**
- * Generates text completion using Gemini 1.5 Flash fallback model.
+ * Generates text completion using Gemini fallback model.
  */
 export async function geminiCompletion({ systemPrompt, userPrompt, jsonMode = false }) {
   const client = getClient();
