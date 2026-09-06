@@ -10,7 +10,7 @@ function getClient() {
 }
 
 const EMBED_MODEL = 'gemini-embedding-001';
-const COMPLETION_MODEL = 'gemini-1.5-flash';
+const COMPLETION_MODEL = 'gemini-3.6-flash';
 
 /**
  * Generates an embedding vector using Gemini API.
